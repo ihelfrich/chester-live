@@ -23,14 +23,17 @@ p{color:#B7C0EA;margin:0}
 const path = location.hash.slice(1);
 const msg = document.getElementById('msg');
 const fail = (t) => { msg.textContent = t; document.getElementById('bar').remove(); };
+function go() {
 fetch('tunnel.json?t=' + Date.now(), {cache: 'no-store'})
   .then(r => r.json())
   .then(async ({url}) => {
     try { await fetch(url + '/api/health', {mode: 'no-cors', cache: 'no-store'}); }
-    catch (e) { return fail('The presentation server is offline right now. The computer that hosts it may be asleep or restarting. Try again in a minute.'); }
+    catch (e) { msg.textContent = 'The presentation server is restarting. This page keeps trying on its own.'; return setTimeout(go, 4000); }
     if (!path.startsWith('/r/')) return fail('This link is missing its room. Ask Ian for your link.');
     location.replace(url + path);
   })
-  .catch(() => fail('Could not find the presentation’s address. Refresh to try again.'));
+  .catch(() => { msg.textContent = 'Looking for the presentation… this page keeps trying on its own.'; setTimeout(go, 4000); });
+}
+go();
 </script>
 </body></html>
