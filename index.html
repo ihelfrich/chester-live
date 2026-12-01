@@ -29,7 +29,7 @@ fetch('tunnel.json?t=' + Date.now(), {cache: 'no-store'})
   .then(async ({url}) => {
     try { await fetch(url + '/api/health', {mode: 'no-cors', cache: 'no-store'}); }
     catch (e) { msg.textContent = 'The presentation server is restarting. This page keeps trying on its own.'; return setTimeout(go, 4000); }
-    if (!path.startsWith('/r/')) return fail('This link is missing its room. Ask Ian for your link.');
+    if (!path.startsWith('/r/')) return fail('This link is missing its room. Ask Shane for your link.');
     location.replace(url + path);
   })
   .catch(() => { msg.textContent = 'Looking for the presentation… this page keeps trying on its own.'; setTimeout(go, 4000); });
